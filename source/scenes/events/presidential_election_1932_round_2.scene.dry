@@ -141,10 +141,13 @@ if (Q.hindenburg_run) {
 }
 
 Q.ddp_president_crossover = 0;
-Q.srpd_president_crossover = 0;
 Q.dvp_president_crossover = 0; 
 Q.lvp_president_crossover = 0;
 Q.center_president_crossover = 0;
+
+if (Q.srpd_formed) {
+    Q.srpd_president_crossover = 0;
+}
 
 if (Q.spd_campaign) {
     Q.spd_president_votes += Q.spd_normalized;
@@ -182,11 +185,11 @@ if (Q.spd_campaign) {
             Q.spd_president_votes -= (Q.rural_spd_normalized / 2000);
         }
 
-            if (Q.srpd_formed && Q.srpd_support_spd) {
-                Q.spd_president_votes -= (Q.new_middle_srpd_normalized / 2000);
-                Q.spd_president_votes -= (Q.old_middle_srpd_normalized / 2000);
-                Q.spd_president_votes -= (Q.rural_srpd_normalized / 2000);
-            }
+        if (Q.srpd_formed && Q.srpd_support_spd) {
+            Q.spd_president_votes -= (Q.new_middle_srpd_normalized / 2000);
+            Q.spd_president_votes -= (Q.old_middle_srpd_normalized / 2000);
+            Q.spd_president_votes -= (Q.rural_srpd_normalized / 2000);
+        }
     }
     if (Q.ddp_support_spd) {
         if (Q.srpd_formed) {
@@ -427,9 +430,12 @@ if (Q.spd_campaign) {
 
     Q.hindenburg_votes += Q.z_normalized;
     Q.hindenburg_votes += Q.ddp_normalized;
-    Q.hindenburg_votes += Q.srpd_normalized;
     Q.hindenburg_votes += Q.dvp_normalized;
     Q.hindenburg_votes += Q.lvp_normalized;
+
+    if (Q.srpd_formed) {
+        Q.hindenburg_votes += Q.srpd_normalized;
+    }
     
 } else {
     if (!Q.hindenburg_democracy_bonus && Q.hindenburg_run && !Q.spd_abstain_1932) {
@@ -449,10 +455,13 @@ if (Q.spd_campaign) {
     }
 
     Q.hindenburg_votes += Q.z_normalized;
-    Q.hindenburg_votes += Q.srpd_normalized;
     Q.hindenburg_votes += Q.ddp_normalized;
     Q.hindenburg_votes += Q.dvp_normalized;
     Q.hindenburg_votes += Q.lvp_normalized;
+
+    if (Q.srpd_formed) {
+        Q.hindenburg_votes += Q.srpd_normalized;
+    }
 
     Q.thalmann_votes += Q.kpd_normalized;
 
@@ -506,11 +515,13 @@ if (!Q.hindenburg_run) {
         Q.ddp_president_crossover = 0;
     }
 
-    if (Q.srpd_formed && (Q.srpd_support_spd || (lvp_formed && lvp_support_spd) || (!lvp_formed && ddp_support_spd))) {
-        Q.srpd_choice = Q.spd_candidate_1932;
-    } else {
-        Q.srpd_normalized += srpd_president_crossover;
-        Q.srpd_president_crossover = 0;
+    if (Q.srpd_formed) {
+        if (Q.srpd_support_spd || (Q.lvp_formed && Q.lvp_support_spd) || (!Q.lvp_formed && Q.ddp_support_spd)) {
+            Q.srpd_choice = Q.spd_candidate_1932;
+        } else {
+            Q.srpd_normalized += Q.srpd_president_crossover;
+            Q.srpd_president_crossover = 0;
+        }
     }
 
     if (Q.z_support_spd) {
@@ -549,7 +560,7 @@ if (!Q.hindenburg_run) {
         }
     }
 
-    if (Q.srpd_choice == Q.spd_candidate_1932 && Q.srpd_president_crossover) {
+    if (Q.srpd_formed && Q.srpd_choice == Q.spd_candidate_1932 && Q.srpd_president_crossover) {
         if (Q.reactionary_candidate_1932 && (Q.reactionary_candidate_1932_ideology == "Centrist" || Q.reactionary_candidate_1932_ideology == "Liberal") && Q.srpd_president_crossover != 0) {
             Q.reactionary_candidate_1_votes += Q.srpd_president_crossover;
             Q.srpd_president_crossover = 0;
@@ -786,7 +797,7 @@ Otto Braun of the <span style="color: #c00000;">**SPD**</span> has won the presi
 on-arrival: president = "Rosenfeld"; president_ideology = "Left"; center_dissent -= 5; labor_dissent -= 5; left_dissent -= 15; left_strength += 20; workers_spd += 9*(1-dissent); unemployed_spd += 6*(1-dissent); coup_progress += 4; capital_strike_progress += 4
 go-to: achievement_check_1
 
-Kurt Rosenfeld of the [? if not left_split: <span style="color: #c00000;">**SPD**</span>?][? if left_split: <span style="color: #9B0000;">**SAPD**</span>?] has won the presidency! This is a moment of celebration for our party, and his victory is able to bolster our support.
+Kurt Rosenfeld of the [? if not left_split: <span style="color: #c00000;">**SPD**</span>?][? if left_split: <span style="color: #9B2233;">**SAPD**</span>?] has won the presidency! This is a moment of celebration for our party, and his victory is able to bolster our support.
 
 However, his leftism has sparked rumors of a planned "March on Berlin" by the <span style="color: #7A3C00;">**SA**</span> and <span style="color: #3E88B3;">**Stahlhelm**</span>, who see his election as tantamount to electing a <span style="color: #700000;">**Communist**</span>. Industrialists, equally displeased, may resort to protest through their own means.
 
